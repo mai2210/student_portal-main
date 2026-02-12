@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fees</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Custom CSS -->
+<style>
+body:not(.dark) {
+  --bg: #f8f9fa;          /* soft off-white */
+  --panel: #ffffff;       /* sidebar panel */
+  --muted: #6c757d;       /* muted text */
+  --accent: #ff8a00;      /* warm accent */
+  --card: #ffffff;         /* cards */
+  --glass: rgba(0,0,0,0.03);
+  color: #212529;          /* main text color */
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9eef5 100%);
+}
+
+body:not(.dark) .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #dee2e6;
+  color: #212529;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.05);
+}
+
+body:not(.dark) .card {
+  background: #ffffff;
+  color: #212529;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+body:not(.dark) .nav-section h4 {
+  border-bottom: 1px solid #dee2e6;
+}
+
+body:not(.dark) .nav a {
+  color: #495057;
+}
+
+body:not(.dark) .nav a:hover {
+  background: rgba(255,138,0,0.08);
+  color: #212529;
+  transform: translateX(2px);
+}
+
+body:not(.dark) .nav a.active {
+  background: rgba(255,138,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12) inset;
+}
+
+body:not(.dark) .btn {
+  background: #ff8a00;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+body:not(.dark) .btn.ghost {
+  border: 1px solid #ced4da;
+  color: #495057;
+  background: transparent;
+}
+
+body:not(.dark) .sidebar-profile {
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* darkmode*/
+    :root{
+  --bg:#0f1720; /* deep navy */
+  --panel:#121826; /* slightly lighter */
+  --muted:#98a0ac;
+  --accent:#ff8a00; /* warm orange */
+  --card:#0b1320;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --sidebar-width:260px;
+  --transition:200ms ease;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #071018 100%);color:#dbe7f7}
+
+/* Layout */
+.app{
+  display:flex;
+  min-height:100vh;
+  gap:24px;
+}
+/* ===== Sidebar Profile (inside .app) ===== */
+.sidebar-profile {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+}
+
+.app .sidebar-avatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.app .sidebar-avatar img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.app .sidebar-avatar .sp-info h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.app .sidebar-avatar .sp-info p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.app .sidebar-avatar i {
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+/* Dropdown inside sidebar */
+.app .profile-dropdown {
+  position: absolute;
+  top: 78px;
+  left: 1rem;
+  right: 1rem;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  padding: 10px;
+  display: none;
+  z-index: 10;
+}
+
+.app .profile-dropdown.open {
+  display: block;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app .pd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app .pd-list li a,
+.app .pd-list li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.app .pd-list li a:hover,
+.app .pd-list li button:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+.app .sidebar-profile.open .sidebar-avatar i {
+  transform: rotate(180deg);
+}
+
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, #0b1520 0%, var(--panel) 100%);
+  padding: 24px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: width var(--transition);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffb86b, #ff8a00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #0b1220;
+}
+
+.brand h1 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-section {
+  background: transparent;
+  padding: 6px 4px;
+  border-radius: 10px;
+}
+
+.nav-section h4 {
+  font-size: 12px;
+  margin: 6px 8px;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid rgba(255,255,255,0.1); /* subtle line */
+}
+
+.nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav li {
+  display: block;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(219, 231, 247, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.nav a .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: transparent;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.02) inset;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.02);
+  transform: translateX(4px);
+}
+
+.nav a.active {
+  background: linear-gradient(90deg, rgba(255, 138, 0, 0.12), rgba(255, 138, 0, 0.06));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) inset;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 10px;
+}
+
+/* Collapsible behavior */
+.sidebar.collapsed {
+  width: 72px;
+}
+
+.sidebar.collapsed .brand h1,
+.sidebar.collapsed .brand p,
+.sidebar.collapsed h4,
+.sidebar.collapsed .nav a span.text {
+  display: none;
+}
+
+.sidebar.collapsed .logo {
+  width: 44px;
+  height: 44px;
+  margin: auto;
+}
+/* Hide sidebar profile info when sidebar is collapsed */
+.sidebar.collapsed .sidebar-profile .sp-info,
+.sidebar.collapsed .sidebar-profile i {
+  display: none; /* hides name, ID, and arrow */
+}
+
+.sidebar.collapsed .sidebar-profile img {
+  margin: auto; /* center the profile picture */
+}
+
+.sidebar.collapsed .sidebar-profile {
+  padding: 10px 0; /* optional: reduce padding for a cleaner look */
+}
+/* Hide profile dropdown when sidebar is collapsed */
+.sidebar.collapsed #profileDropdown {
+  display: none !important;
+}
+
+
+/* Content area */
+.main {
+  flex: 1;
+  padding: 28px;
+  border-radius: 8px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background: var(--glass);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.topbar .controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.search input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6bc1ff, #5b7de6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* Page header */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.breadcrumbs {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Cards area */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.card {
+  grid-column: span 12;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+}
+
+.card.small {
+  grid-column: span 4;
+}
+
+.card.medium {
+  grid-column: span 6;
+}
+
+.card.large {
+  grid-column: span 8;
+}
+
+.progress-steps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.step {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step.done {
+  background: linear-gradient(90deg, #ffb86b, #ff8a00);
+  color: #071018;
+}
+
+/* List styles */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent);
+  color: #071018;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.6);
+  z-index: 80;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal .panel {
+  width: 700px;
+  max-width: 94%;
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  .app {
+    padding: 0 8px;
+  }
+}
+
+/* Small utilities */
+.muted {
+  color: var(--muted);
+}
+
+.gap {
+  height: 12px;
+}
+
+
+
+/* --- Base Styling --- */
+.fees-container {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 28px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.7);
+}
+.page-title { font-size: 22px; font-weight: 700; color: #f8fafc; }
+.page-subtitle { color: #94a3b8; margin-bottom: 26px; }
+
+/* --- Summary --- */
+.fee-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 30px; }
+.summary-item { background: #1e293b; padding: 14px 18px; border-radius: 10px; border: 1px solid #334155; text-align: center; }
+.summary-item.highlight { background: linear-gradient(90deg, #172554, #1e3a8a); }
+
+/* --- Table --- */
+.fees-table { border: 1px solid #334155; border-radius: 10px; background: #1e293b; overflow: hidden; }
+.fees-header, .fee-row { display: grid; grid-template-columns: 1.5fr 0.8fr 0.6fr; padding: 14px 18px; align-items: center; }
+.fees-header { background: #334155; font-weight: 600; }
+.fee-row { border-bottom: 1px solid #334155; }
+.status.paid { background: #16a34a33; color: #22c55e; }
+.status.unpaid { background: #ef444433; color: #f87171; }
+.fee-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.btn { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
+.btn.ghost { background: #334155; }
+.btn.wide { width: 100%; margin-top: 14px; }
+
+/* --- Modal --- */
+.payment-modal {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+}
+.payment-content {
+  background: #1e293b; border-radius: 10px; padding: 24px; width: 420px;
+  color: #e2e8f0; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+.close-btn {
+  position: absolute; right: 16px; top: 10px; cursor: pointer; font-size: 22px; color: #94a3b8;
+}
+.fee-options {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0;
+}
+.fee-item {
+  background: #dc2626; padding: 8px 14px; border-radius: 8px;
+  cursor: pointer; color: white; font-size: 14px; transition: all 0.2s;
+}
+.fee-item.selected { background: #1d4ed8; }
+.total-amount, .payment-method { margin-top: 12px; }
+.gcash-ref { margin-top: 12px; background: #334155; padding: 10px; border-radius: 8px; }
+
+
+/* === LIGHT MODE === */
+body:not(.dark) .fees-container {
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+body:not(.dark) .page-title { color: #1e293b; }
+body:not(.dark) .page-subtitle { color: #64748b; }
+
+body:not(.dark) .summary-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+body:not(.dark) .summary-item.highlight {
+  background: linear-gradient(90deg, #bfdbfe, #3b82f6);
+  color: #1e293b;
+}
+
+body:not(.dark) .fees-table {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+body:not(.dark) .fees-header {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+body:not(.dark) .fee-row {
+  border-bottom: 1px solid #e2e8f0;
+}
+body:not(.dark) .status.paid {
+  background: #d1fae5;
+  color: #15803d;
+}
+body:not(.dark) .status.unpaid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+body:not(.dark) .btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+body:not(.dark) .btn.ghost {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+body:not(.dark) .payment-content {
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+body:not(.dark) .close-btn { color: #475569; }
+
+body:not(.dark) .fee-item {
+  background: #dc2626;
+  color: #ffffff;
+}
+body:not(.dark) .fee-item.selected { background: #1d4ed8; }
+
+body:not(.dark) .gcash-ref {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+</style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+          <div class="brand">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <h1>ICCT</h1>
+              <p class="muted">Student Portal</p>
+            </div>
+          </div>
+              <!-- Sidebar Profile Section -->
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="profileBtn" tabindex="0" aria-haspopup="true" aria-expanded="false">
+              <img src="mak.jpg" alt="Profile Picture">
+              <div class="sp-info">
+                <h3>Marc Cagasan</h3>
+                <p class="muted">ID: UA202300202</p>
+              </div>
+              <i class="fa-solid fa-caret-down"></i>
+            </div>
+      
+            <div id="profileDropdown" class="profile-dropdown" aria-hidden="true">
+              <ul class="pd-list">
+                <li><a href="#" id="pdSettings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li><a href="#" id="pdFullscreen"><i class="fa-solid fa-expand"></i> Fullscreen</a></li>
+                <li><button id="pdDarkMode" type="button"><i class="fa-solid fa-moon"></i> Dark Mode</button></li>
+                <li><a href="#" id="pdLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <nav class="nav-wrapper">
+            <div class="nav-section">
+              <h4>Dashboard</h4>
+              <ul class="nav" id="nav-main">
+                <li><a href="mainpage.html" class="active"><i class="fa-solid fa-home"></i><span class="text">Dashboard</span></a></li>
+                <li><a href="announcement.html"><i class="fa-solid fa-bullhorn"></i><span class="text">Announcements</span></a></li>
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i><span class="text">Profile</span></a></li>
+              </ul>
+            </div>
+    
+            <div class="nav-section">
+              <h4>Academic Management</h4>
+              <ul class="nav">
+                <li><a href="classroom.html"><i class="fa-solid fa-door-open"></i><span class="text">Classrooms</span></a></li>
+                <li><a href="courses.html"><i class="fa-solid fa-book-open"></i><span class="text">Courses</span></a></li>
+                <li><a href="schedule.html"><i class="fa-solid fa-calendar-days"></i><span class="text">Class Schedule</span></a></li>
+                <h4>Student Progress & Assessment</h4>
+                <li><a href="grades.html"><i class="fa-solid fa-ranking-star"></i><span class="text">Grades & Report Cards</span></a></li>
+                <li><a href="evaluation.html"><i class="fa-solid fa-comments"></i><span class="text">Evaluation</span></a></li>
+                <h4>Student Management</h4>
+                <li><a href="enrollment.html"><i class="fa-solid fa-user-plus"></i><span class="text">Enrollment</span></a></li>
+                <li><a href="attendance.html"><i class="fa-solid fa-clock"></i><span class="text">Attendance</span></a></li>
+               
+                <h4>Payments</h4>
+                <li><a href="fees.html"><i class="fa-solid fa-credit-card"></i><span class="text">Fees</span></a></li>
+                <li><a href="#transactions"><i class="fa-solid fa-chart-line"></i><span class="text">Transactions</span></a></li>
+              </ul>
+            </div>
+        </aside>
+    
+        <main class="main">
+          <div class="topbar">
+            <div class="controls">
+              <button id="toggleSidebar" class="btn ghost"><i class="fa-solid fa-bars"></i></button>
+              <div class="search" title="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input placeholder="Search..." id="searchInput" />
+              </div>
+            </div>
+            <div class="profile">
+              <i class="fa-regular fa-bell"></i>
+              <div class="avatar" id="profileBtn">MC</div>
+            </div>
+          </div>
+           
+          <section id="fees" class="fees-container">
+            <h2 class="page-title">Student Fees Overview</h2>
+            <p class="page-subtitle">Review your total payable and breakdown of school fees for this semester.</p>
+          
+            <div class="fee-summary">
+              <div class="summary-item">
+                <h3>Total Tuition Fee</h3>
+                <p>₱ 25,000.00</p>
+              </div>
+              <div class="summary-item">
+                <h3>Total Miscellaneous</h3>
+                <p>₱ 5,500.00</p>
+              </div>
+              <div class="summary-item">
+                <h3>Other Charges</h3>
+                <p>₱ 2,200.00</p>
+              </div>
+              <div class="summary-item highlight">
+                <h3>Overall Balance</h3>
+                <p>₱ 32,700.00</p>
+              </div>
+            </div>
+          
+            <div class="fees-table">
+              <div class="fees-header">
+                <span>Fee Type</span>
+                <span>Amount</span>
+                <span>Status</span>
+              </div>
+          
+              <div class="fee-row" data-fee="Tuition Fee" data-amount="25000" data-status="unpaid">
+                <span>Tuition Fee</span>
+                <span>₱ 25,000.00</span>
+                <span class="status unpaid">Unpaid</span>
+              </div>
+              <div class="fee-row" data-fee="Laboratory Fee" data-amount="2500" data-status="unpaid">
+                <span>Laboratory Fee</span>
+                <span>₱ 2,500.00</span>
+                <span class="status unpaid">Unpaid</span>
+              </div>
+              <div class="fee-row" data-fee="Library Fee" data-amount="800" data-status="paid">
+                <span>Library Fee</span>
+                <span>₱ 800.00</span>
+                <span class="status paid">Paid</span>
+              </div>
+              <div class="fee-row" data-fee="School Uniform" data-amount="1000" data-status="unpaid">
+                <span>School Uniform</span>
+                <span>₱ 1,000.00</span>
+                <span class="status unpaid">Unpaid</span>
+              </div>
+            </div>
+          
+            <div class="fee-footer">
+              <button class="btn ghost">Download Statement</button>
+              <button class="btn" id="openPayment">Pay Now</button>
+            </div>
+          </section>
+          
+          <!-- Payment Modal -->
+          <div class="payment-modal" id="paymentModal">
+            <div class="payment-content">
+              <span class="close-btn" id="closeModal">&times;</span>
+              <h3>Online Payment</h3>
+              <hr>
+          
+              <div class="fee-options" id="unpaidList"></div>
+          
+              <div class="total-amount">
+                <label>Total Amount to Pay:</label>
+                <p id="totalDisplay">₱ 0.00</p>
+              </div>
+          
+              <div class="payment-method">
+                <label>Select Payment Method:</label>
+                <select id="paymentMethod">
+                  <option value="">-- Choose Method --</option>
+                  <option value="gcash">GCash</option>
+                  <option value="bank">Bank Transfer</option>
+                </select>
+              </div>
+          
+              <div class="gcash-ref" id="gcashRef" style="display:none;">
+                <p><strong>GCash Reference:</strong> <span id="refCode"></span></p>
+              </div>
+          
+              <button class="btn wide" id="generateCode">Generate Payment Code</button>
+            </div>
+          </div>
+          
+<script>
+    // === SIDEBAR TOGGLE ===
+const sidebar = document.querySelector('.sidebar');
+const toggleBtn = document.getElementById('toggleSidebar');
+
+if (toggleBtn && sidebar) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+  });
+}
+
+// === ACTIVE LINK HANDLER ===
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', e => {
+    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+  });
+});
+
+// === SEARCH FILTER ===
+const searchInput = document.getElementById('searchInput');
+if (searchInput) {
+  searchInput.addEventListener('input', e => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      const text = a.innerText.toLowerCase();
+      a.parentElement.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  });
+}
+
+// === MODALS ===
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.add('open');
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove('open');
+}
+
+// Close modal when clicking outside
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target.classList.contains('modal')) modal.classList.remove('open');
+  });
+});
+
+// === SCROLL TO SECTION ===
+function scrollToSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return alert('Section not found');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
+
+// === KEYBOARD SHORTCUT: "C" to toggle sidebar ===
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'c' && sidebar) sidebar.classList.toggle('collapsed');
+});
+
+// ===== Sidebar Profile Dropdown =====
+const profileBtn = document.getElementById('profileBtn');
+const profileDropdown = document.getElementById('profileDropdown');
+const sidebarProfile = document.querySelector('.sidebar-profile');
+
+if (profileBtn && profileDropdown) {
+  profileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sidebarProfile.classList.toggle('open');
+    profileDropdown.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!sidebarProfile.contains(e.target)) {
+      sidebarProfile.classList.remove('open');
+      profileDropdown.classList.remove('open');
+    }
+  });
+}
+
+// ===== Fullscreen =====
+document.getElementById('pdFullscreen')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+});
+
+// ===== DARK MODE TOGGLE (Improved) =====
+document.addEventListener('DOMContentLoaded', () => {
+  const DARK_KEY = 'study_dark_mode';
+  const darkModeBtn = document.getElementById('pdDarkMode');
+  const body = document.body;
+
+  // Apply saved theme preference
+  const isDarkSaved = localStorage.getItem(DARK_KEY) === 'true';
+  if (isDarkSaved) body.classList.add('dark');
+
+  // Update button text & icon on load
+  if (darkModeBtn) updateDarkModeBtn(isDarkSaved);
+
+  // Add transition effect (fade between themes)
+  body.style.transition = 'background-color 0.3s, color 0.3s, filter 0.3s';
+
+  // Listen for toggle click
+  darkModeBtn?.addEventListener('click', () => {
+    const isDark = body.classList.toggle('dark');
+    localStorage.setItem(DARK_KEY, isDark);
+    updateDarkModeBtn(isDark);
+  });
+
+  // Helper: updates icon & label
+  function updateDarkModeBtn(isDark) {
+    darkModeBtn.innerHTML = isDark
+      ? '<i class="fa-solid fa-sun"></i> Light Mode'
+      : '<i class="fa-solid fa-moon"></i> Dark Mode';
+  }
+});
+
+const modal = document.getElementById("paymentModal");
+const openBtn = document.getElementById("openPayment");
+const closeBtn = document.getElementById("closeModal");
+const unpaidList = document.getElementById("unpaidList");
+const totalDisplay = document.getElementById("totalDisplay");
+const methodSelect = document.getElementById("paymentMethod");
+const gcashRef = document.getElementById("gcashRef");
+const refCode = document.getElementById("refCode");
+const generateBtn = document.getElementById("generateCode");
+
+let selected = new Set();
+let total = 0;
+
+openBtn.onclick = () => {
+  unpaidList.innerHTML = "";
+  document.querySelectorAll(".fee-row[data-status='unpaid']").forEach(row => {
+    const name = row.dataset.fee;
+    const amt = parseFloat(row.dataset.amount);
+    const div = document.createElement("div");
+    div.className = "fee-item";
+    div.textContent = `${name} - ₱${amt.toLocaleString()}`;
+    div.onclick = () => {
+      if (selected.has(name)) {
+        selected.delete(name);
+        div.classList.remove("selected");
+        total -= amt;
+      } else {
+        selected.add(name);
+        div.classList.add("selected");
+        total += amt;
+      }
+      totalDisplay.textContent = `₱ ${total.toLocaleString()}`;
+    };
+    unpaidList.appendChild(div);
+  });
+  modal.style.display = "flex";
+};
+
+closeBtn.onclick = () => modal.style.display = "none";
+window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+
+generateBtn.onclick = () => {
+  const method = methodSelect.value;
+  if (!method) {
+    alert("Please select a payment method.");
+    return;
+  }
+  if (method === "gcash") {
+    const ref = "GC" + Math.floor(100000000 + Math.random() * 900000000);
+    refCode.textContent = ref;
+    gcashRef.style.display = "block";
+  } else {
+    gcashRef.style.display = "none";
+    alert("Bank transfer instructions will be sent to your email.");
+  }
+};
+</script>
+</body>
+</html>
